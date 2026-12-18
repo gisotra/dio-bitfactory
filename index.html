@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <meta name="description" content="Carregue a fábrica de bits, alcance metas crescentes e acumule energia.">
+  <title>Bit Factory</title>
+</head>
+<body>
+ <main class="game">
+  <header class="game-header">
+   <small class="eyebrow">CENTRAL DE OPERAÇÕES · BF-01</small>
+   <h1>Bit Factory</h1>
+   <p class="intro">Ligue o núcleo e carregue a fábrica até atingir a meta.</p>
+  </header>
+
+  <section class="machine" aria-label="Painel da fábrica">
+   <div class="energy-reading">
+    <div>
+     <p class="reading-label">Energia armazenada</p>
+     <p class="reading-value"><strong id="energia">0</strong><span>bits</span></p>
+    </div>
+    <div class="goal">
+     <span>Meta</span>
+     <strong id="meta">100 bits</strong>
+    </div>
+   </div>
+
+   <div id="cena"></div>
+   <progress id="progresso" max="100" value="0" aria-label="Progresso até a meta"></progress>
+   <p id="status" class="status" role="status" aria-live="polite">
+    Clique no núcleo ou pressione Enter ou Espaço para gerar energia.
+   </p>
+  </section>
+
+  <div class="controls">
+   <button id="gerar" class="generate-button" type="button" aria-describedby="atalhos">
+    <span class="button-icon" aria-hidden="true">+</span>
+    Gerar energia
+   </button>
+   <button id="upgrade" class="upgrade-button" type="button" hidden>
+    Comprar upgrade (+5/clique) · 500 bits
+   </button>
+   <button id="reiniciar" class="reset-button" type="button">Reiniciar</button>
+  </div>
+  <p id="atalhos" class="shortcut-hint">Cada clique gera 10 bits · Enter / Espaço também funcionam · Próximo upgrade aos 1000 bits</p>
+ </main>
+ <div id="confetti-layer" aria-hidden="true"></div>
+ <div id="celebracao" class="celebration" aria-hidden="true" hidden>🎉 Meta alcançada!</div>
+ <script type="module" src="./src/main.js"></script>
+</body>
+</html>
